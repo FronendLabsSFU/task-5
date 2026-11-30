@@ -333,7 +333,6 @@
 .show-card__title {
   margin: 0;
   font-size: 22px;
-  font-weight: 800;
   line-height: 1.25;
 }
 
@@ -347,4 +346,368 @@
 .show-card__action {
   width: 100%;
   margin-top: 20px;
+}
+
+/* 4. Основная область: Grid (эпизоды + карта тем) */
+
+.page__content {
+  margin-bottom: 8px;
+}
+
+.content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 300px);
+  align-items: start;
+  gap: 28px;
+}
+
+.content-layout__main {
+  min-width: 0;
+}
+
+.content-layout__aside {
+  min-width: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.section-heading__copy {
+  min-width: 0;
+}
+
+.section-heading__eyebrow {
+  display: block;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.section-heading__title {
+  margin: 6px 0 0;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.section-heading__counter {
+  flex-shrink: 0;
+  background: var(--surface);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.counter {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* 5. Сетка эпизодов и карточки */
+
+.episode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.episode-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.episode-card--featured {
+  display: grid;
+  grid-template-columns: minmax(220px, .9fr) minmax(0, 1.2fr);
+  grid-column: 1 / -1;
+}
+
+.episode-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.episode-cover--wide {
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.episode-card__cover {
+  flex-shrink: 0;
+}
+
+.episode-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+}
+
+.episode-card__body--featured {
+  padding: 24px 22px 20px;
+}
+
+.episode-card__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.episode-card__date {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.episode-card__title {
+  min-width: 0;
+  margin: 12px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+
+.episode-card__description {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.episode-card__tags {
+  margin-top: 14px;
+}
+
+.episode-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.episode-card__duration {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.episode-card__action {
+  flex-shrink: 0;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list__item {
+  padding: 4px 10px;
+  border-radius: 10px;
+  color: var(--accent);
+  background: var(--surface-purple);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.inline-code {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .92em;
+}
+
+.text-link {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.text-link:hover {
+  color: var(--accent-dark);
+}
+
+/* 6. Боковая карта тем */
+
+.topic-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  border-radius: 24px;
+  color: var(--text-light);
+  background: var(--surface-dark);
+}
+
+.topic-panel__eyebrow {
+  color: #b7b3d2;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.topic-panel__title {
+  margin: 8px 0 0;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.topic-panel__description {
+  margin-top: 10px;
+  margin-bottom: 0;
+  color: #c9c5dc;
+  font-size: 14px;
+}
+
+.topic-panel__topics {
+  margin-top: 18px;
+}
+
+.topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic-list__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .05);
+}
+
+.topic-list__item--active {
+  color: var(--surface-dark);
+  background: var(--accent-soft);
+}
+
+.topic-list__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--accent-soft);
+  background: rgba(255, 255, 255, .08);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.topic-list__number--active {
+  color: var(--text-light);
+  background: var(--surface-dark);
+}
+
+.topic-list__copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.topic-list__title {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.topic-list__meta {
+  color: #b7b3d2;
+  font-size: 12px;
+}
+
+.topic-list__meta--active {
+  color: #4a4558;
+}
+
+.topic-panel__newsletter {
+  margin-top: 18px;
+}
+
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 16px;
+  border-radius: 18px;
+  color: var(--text-main);
+  background: var(--surface);
+}
+
+.newsletter__label {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.newsletter__title {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.newsletter__action {
+  width: 100%;
+  margin-top: 14px;
+}
+
+/* 7. Подвал и общие интерактивные состояния */
+
+.page__footer {
+  padding-top: 28px;
+  padding-bottom: 36px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.site-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand--muted {
+  color: var(--text-muted);
+}
+
+.site-footer__text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.text-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
