@@ -127,7 +127,11 @@
 }
 
 .media-row__image {
+  /* Фикс 01: фиксируем 164×110 и прижимаем к началу поперечной оси, чтобы картинка не растягивалась по высоте текста. */
+  flex-shrink: 0;
+  align-self: flex-start;
   width: 164px;
+  height: 110px;
   border-radius: 14px;
   object-fit: cover;
 }
@@ -158,16 +162,18 @@
 }
 
 .notice-row__icon {
+  /* Фикс 02: иконка не сжимается и остаётся 56×56. */
+  flex-shrink: 0;
   width: 56px;
-  min-width: 0;
+  min-width: 56px;
   height: 56px;
   border-radius: 16px;
 }
 
 .notice-row__body {
+  /* Фикс 02: текстовая часть занимает остаток и может сжаться, чтобы длинный URL переносился. */
   min-width: 0;
-  flex: 0 0 350px;
-  /* Дефект: текстовая часть отказалась сжиматься и забрала место у иконки. */
+  flex: 1;
 }
 
 .notice-row__title {
@@ -176,8 +182,10 @@
 }
 
 .notice-row__url {
+  /* Фикс 02: длинный адрес переносится, а не выталкивает иконку. */
   margin-top: 4px;
   margin-bottom: 0;
+  overflow-wrap: anywhere;
   color: var(--text-muted);
 }
 
@@ -188,12 +196,17 @@
 }
 
 .split-panel__aside {
+  /* Фикс 03: левая колонка фиксирована на 240px и не сжимается. */
+  flex: 0 0 240px;
   padding: 18px;
   border-radius: 12px;
   background: var(--surface-soft);
 }
 
 .split-panel__main {
+  /* Фикс 03: правая колонка забирает остаток и корректно уменьшается. */
+  flex: 1;
+  min-width: 0;
   padding: 18px;
   border-radius: 12px;
   background: #e8f1ff;
@@ -215,6 +228,10 @@
 }
 
 .demo-card__body {
+  /* Фикс 04: колонка на всю высоту карточки, чтобы действие можно было прижать вниз. */
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 16px;
 }
 
@@ -231,8 +248,10 @@
 }
 
 .demo-card__action {
+  /* Фикс 04: кнопка на нижней линии карточки без фиксированной высоты. */
   display: inline-flex;
   justify-content: center;
+  margin-top: auto;
   padding: 8px 12px;
   border-radius: 10px;
   color: #ffffff;
