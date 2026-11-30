@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Примеры из предыдущих заданий</title>
+    <link rel="stylesheet" href="css/examples.css">
+  </head>
+
+  <body class="reference-page">
+    <main class="reference layout-container reference-page__main">
+      <header class="reference__heading">
+        <span class="reference__label">Не решение задания 5</span>
+        <h1 class="reference__title">Три знакомых приёма</h1>
+        <p class="reference__description">
+          Эти фрагменты повторяют идеи из предыдущих работ: плоский БЭМ-селектор,
+          модификатор и микс для внешнего расположения блока.
+        </p>
+      </header>
+
+      <section class="example-card reference__example">
+        <h2 class="example-card__title">1. Блок и элемент</h2>
+        <p class="example-card__text">CSS обращается к классу элемента напрямую.</p>
+        <code class="code-line example-card__code">.example-card__text { color: ...; }</code>
+      </section>
+
+      <section class="example-card example-card--accent reference__example">
+        <h2 class="example-card__title">2. Модификатор</h2>
+        <p class="example-card__text">Модификатор меняет вариант уже существующего блока.</p>
+        <code class="code-line example-card__code">.example-card--accent { border-color: ...; }</code>
+      </section>
+
+      <section class="example-card panel__item reference__example">
+        <h2 class="example-card__title">3. Микс</h2>
+        <p class="example-card__text">
+          `example-card` отвечает за компонент, а `panel__item` — за его место в родителе.
+        </p>
+        <code class="code-line example-card__code">class="example-card panel__item"</code>
+      </section>
+    </main>
+  </body>
+</html>
